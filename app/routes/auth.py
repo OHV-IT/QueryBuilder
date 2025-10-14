@@ -24,30 +24,9 @@ def login():
 
 @auth_bp.route('/register', methods=['GET', 'POST'])
 def register():
-    if request.method == 'POST':
-        username = request.form['username']
-        email = request.form['email']
-        password = request.form['password']
-        
-        # Prüfe ob Benutzer bereits existiert
-        if User.query.filter_by(username=username).first():
-            flash('Benutzername bereits vergeben')
-            return render_template('auth/register.html')
-        
-        if User.query.filter_by(email=email).first():
-            flash('E-Mail bereits vergeben')
-            return render_template('auth/register.html')
-        
-        # Erstelle neuen Benutzer
-        user = User(username=username, email=email)
-        user.set_password(password)
-        db.session.add(user)
-        db.session.commit()
-        
-        flash('Registrierung erfolgreich')
-        return redirect(url_for('auth.login'))
-    
-    return render_template('auth/register.html')
+    # Registrierung deaktiviert - nur Administratoren können Benutzer erstellen
+    flash('Registrierung ist deaktiviert. Wenden Sie sich an einen Administrator.', 'error')
+    return redirect(url_for('auth.login'))
 
 @auth_bp.route('/logout')
 @login_required
